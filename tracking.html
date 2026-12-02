@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Queue Tracking – QueueLess</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.svg" alt="QueueLess Logo">
+        <span>Queue<span class="gradient-text">Less</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="customer.html" class="nav-link">Book Token</a></li>
+          <li><a href="tracking.html" class="nav-link active">Live Tracking</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="notif-wrapper">
+          <button type="button" class="btn btn-ghost btn-icon" data-notif-toggle aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge hidden" data-notif-count>0</span>
+          </button>
+          <div class="notif-dropdown">
+            <div class="notif-dropdown-header">
+              <span>Queue Notifications</span>
+              <button type="button" class="btn btn-sm btn-ghost" data-notif-clear>Clear</button>
+            </div>
+            <div class="notif-list" data-notif-list></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="admin-login.html" class="btn btn-secondary nav-desktop-only">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </a>
+        <button type="button" id="mobileMenuBtn" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="customer.html" class="nav-link">Book Digital Token</a>
+      <a href="tracking.html" class="nav-link active">Live Queue Tracking</a>
+      <a href="admin-login.html" class="btn btn-secondary">Admin Portal</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:3.5rem;">
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 style="font-size:1.85rem;">Live Queue Tracking</h1>
+          <p style="color:var(--text-secondary); font-size:0.95rem;">
+            Monitor real-time token progression, current serving number, and estimated wait time.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button type="button" id="trackingNotifBtn" class="btn btn-soft btn-sm">
+            <i class="fa-solid fa-bell"></i> Enable Browser Alerts
+          </button>
+          <a href="customer.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-plus"></i> New Token
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Quick Select Bar -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <form id="trackingSearchForm" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+        <div class="input-with-icon" style="flex:1; min-width:240px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="trackingQueryInput" class="form-control" placeholder="Search by Token Number (e.g. A-021) or 10-digit Mobile Number">
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-satellite-dish"></i> Track Token
+        </button>
+      </form>
+
+      <div style="margin-top:1rem;">
+        <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.5rem;">
+          Active Tokens Today (Quick Switch)
+        </div>
+        <div id="quickActiveTokens" class="category-pills" style="margin-bottom:0;"></div>
+      </div>
+    </div>
+
+    <div id="trackingMainContent"></div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

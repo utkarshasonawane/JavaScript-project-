@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="qlGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#qlGrad)"/>
+  <path d="M14 17C14 14.7909 15.7909 13 18 13H30C32.2091 13 34 14.7909 34 17V25.5C34 27.7091 32.2091 29.5 30 29.5H23L17 34.5V29.5H18C15.7909 29.5 14 27.7091 14 25.5V17Z" fill="white" fill-opacity="0.18"/>
+  <circle cx="23" cy="22" r="8.5" stroke="white" stroke-width="3.2"/>
+  <path d="M27.5 26.5L33.5 32.5" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M23 18.5V22L25.5 23.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

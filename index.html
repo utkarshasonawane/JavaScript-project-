@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueLess – Smart Virtual Queue Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.svg" alt="QueueLess Logo">
+        <span>Queue<span class="gradient-text">Less</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#categories" class="nav-link">Businesses</a></li>
+          <li><a href="customer.html" class="nav-link">Book Token</a></li>
+          <li><a href="tracking.html" class="nav-link">Track Queue</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="admin-login.html" class="btn btn-secondary nav-desktop-only">
+          <i class="fa-solid fa-shield-halved"></i> Admin Portal
+        </a>
+        <a href="customer.html" class="btn btn-primary nav-desktop-only">
+          Get Started
+        </a>
+        <button type="button" id="mobileMenuBtn" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#categories" class="nav-link">Businesses</a>
+      <a href="customer.html" class="nav-link">Book Digital Token</a>
+      <a href="tracking.html" class="nav-link">Live Queue Tracking</a>
+      <a href="admin-login.html" class="btn btn-secondary" style="margin-top:0.5rem;">Admin Portal</a>
+      <a href="customer.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Real-Time Virtual Queue Platform</span>
+          </div>
+          <h1 class="hero-title">Skip the Line. <span class="gradient-text">Save Your Time.</span></h1>
+          <p class="hero-subtitle">
+            Book instant digital queue tokens from anywhere, monitor your live position and estimated waiting time, and walk in only when it is your turn.
+          </p>
+          <div class="hero-ctas">
+            <a href="customer.html" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-ticket"></i> Get Started
+            </a>
+            <a href="tracking.html" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-satellite-dish"></i> Track Live Queue
+            </a>
+            <a href="admin-login.html" class="btn btn-soft btn-lg">
+              <i class="fa-solid fa-gauge-high"></i> Business Admin
+            </a>
+          </div>
+          <div class="hero-trust">
+            <span><i class="fa-solid fa-circle-check"></i> Zero Waiting Room Crowds</span>
+            <span><i class="fa-solid fa-circle-check"></i> Instant QR Digital Tickets</span>
+            <span><i class="fa-solid fa-circle-check"></i> Live Browser Alerts</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Preview Ticket -->
+        <div id="landingHeroPreview" class="hero-preview-card">
+          <div class="hero-preview-header">
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700;">Live Sample Token</div>
+              <div id="heroTokenNo" class="hero-token-big gradient-text">A-021</div>
+            </div>
+            <div id="heroStatusBadge">
+              <span class="badge badge-almost"><span class="badge-dot"></span>Almost Your Turn</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:1rem; font-size:0.9rem;">
+            <div>
+              <div class="ticket-field-label">Customer</div>
+              <div id="heroCustomer" style="font-weight:700;">Arjun Mehta</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ticket-field-label">Service</div>
+              <div id="heroService" style="font-weight:700;">General Consultation</div>
+            </div>
+          </div>
+
+          <div class="hero-preview-metrics">
+            <div class="mini-metric">
+              <div class="mini-metric-label">People Ahead</div>
+              <div id="heroPeopleAhead" class="mini-metric-val">1</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-label">Est. Wait Time</div>
+              <div id="heroEstWait" class="mini-metric-val">5 mins</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div class="qr-canvas-wrap" style="padding:5px;">
+                <canvas id="heroPreviewQR"></canvas>
+              </div>
+              <div>
+                <div id="heroBusiness" style="font-weight:700; font-size:0.88rem;">CityCare General Hospital</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">Synced live with Admin Desk</div>
+              </div>
+            </div>
+            <a href="tracking.html" class="btn btn-sm btn-soft">Track <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">From Booking to Service in 4 Simple Steps</h2>
+          <p class="section-desc">Designed for effortless customer check-in and smooth counter management without any app installation.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card card-hover step-card">
+            <div class="step-number">1</div>
+            <h3 style="margin-bottom:0.5rem;">Select Business</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Choose a category, pick a nearby clinic, bank, salon, or restaurant, and view live queue load.</p>
+          </div>
+          <div class="card card-hover step-card">
+            <div class="step-number">2</div>
+            <h3 style="margin-bottom:0.5rem;">Get Digital Token</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Receive a unique sequential token number with a scannable QR code and downloadable PNG receipt.</p>
+          </div>
+          <div class="card card-hover step-card">
+            <div class="step-number">3</div>
+            <h3 style="margin-bottom:0.5rem;">Track in Real Time</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Watch the live counter, people ahead, progress bar, and dynamically updated wait time.</p>
+          </div>
+          <div class="card card-hover step-card">
+            <div class="step-number">4</div>
+            <h3 style="margin-bottom:0.5rem;">Get Notified & Served</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Receive instant browser alerts when your turn approaches or your token is called to the desk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Platform Capabilities</span>
+          <h2 class="section-title">Built for Modern Service Experiences</h2>
+          <p class="section-desc">Everything customers and operations teams need to eliminate physical congestion.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3 style="margin-bottom:0.45rem;">Smart Wait-Time Engine</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Automatically computes waiting time from people ahead and average service duration, updating on every completion or cancellation.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+            <h3 style="margin-bottom:0.45rem;">QR Code & Digital Receipts</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Every token includes a unique offline-generated QR code and a one-click downloadable PNG ticket receipt.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-bell"></i></div>
+            <h3 style="margin-bottom:0.45rem;">Browser & In-App Alerts</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Proactive notifications when tokens are issued, only 3 people remain ahead, or your token reaches the counter.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <h3 style="margin-bottom:0.45rem;">Live Cross-Tab Sync</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Admin actions like Call Next, Complete, Skip, or Cancel immediately reflect on customer tracking screens.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 style="margin-bottom:0.45rem;">Admin Queue Analytics</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Monitor hourly arrival volume, status breakdowns, served counts, and average wait times with interactive Chart.js visuals.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3 style="margin-bottom:0.45rem;">Multi-Business Control</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Add businesses, customize service durations, set capacity limits, configure operating hours, and toggle service availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Business Categories -->
+    <section id="categories" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Industries</span>
+          <h2 class="section-title">Supported Business Categories</h2>
+          <p class="section-desc">Click any category below to jump directly into booking a token for that sector.</p>
+        </div>
+
+        <div class="grid-3">
+          <a href="customer.html?category=Hospitals%20%26%20Clinics" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-hospital"></i></div>
+            <h3>Hospitals & Clinics</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">OPD consultations, dental care, pharmacy pickup, and diagnostic labs without crowded waiting rooms.</p>
+          </a>
+          <a href="customer.html?category=Salons%20%26%20Beauty%20Parlours" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-scissors"></i></div>
+            <h3>Salons & Beauty Parlours</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Walk-in haircuts, styling chairs, and skincare appointments synced with stylist availability.</p>
+          </a>
+          <a href="customer.html?category=Banks" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h3>Banks</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Cash teller counters, KYC desks, and loan advisory queues with transparent wait estimates.</p>
+          </a>
+          <a href="customer.html?category=Government%20Service%20Centres" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-landmark"></i></div>
+            <h3>Government Service Centres</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Passport offices, citizen seva kendras, and document verification counters.</p>
+          </a>
+          <a href="customer.html?category=Restaurants" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Restaurants</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Virtual table waitlists and express takeaway pickup lines during peak dining hours.</p>
+          </a>
+          <a href="customer.html?category=Other%20Services" class="card card-hover category-card">
+            <div class="category-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <h3>Other Service Centres</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Device repair hubs, telecom stores, auto service bays, and campus help desks.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-banner">
+          <div>
+            <div id="statTokensCount" class="stat-banner-val">1,240+</div>
+            <div class="stat-banner-label">Digital Tokens Issued</div>
+          </div>
+          <div>
+            <div class="stat-banner-val">68%</div>
+            <div class="stat-banner-label">Less Lobby Congestion</div>
+          </div>
+          <div>
+            <div id="statBusinessesCount" class="stat-banner-val">6+</div>
+            <div class="stat-banner-label">Active Service Centres</div>
+          </div>
+          <div>
+            <div class="stat-banner-val">99.4%</div>
+            <div class="stat-banner-label">On-Time Turn Accuracy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Testimonials</span>
+          <h2 class="section-title">Trusted by Businesses & Visitors</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <p class="testimonial-quote">"Patients used to wait 45 minutes in a packed lobby. With QueueLess, they track token numbers from their car and walk straight into consultation."</p>
+            <div class="testimonial-author">
+              <div class="avatar-circle">DR</div>
+              <div>
+                <div style="font-weight:700; font-size:0.92rem;">Dr. Roshni Deshmukh</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Medical Director, CityCare</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <p class="testimonial-quote">"Booking my salon haircut token while finishing errands saved me half an hour. Getting the browser ping when 2 people were ahead was super smooth."</p>
+            <div class="testimonial-author">
+              <div class="avatar-circle">RS</div>
+              <div>
+                <div style="font-weight:700; font-size:0.92rem;">Rahul Sharma</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Regular QueueLess User</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <p class="testimonial-quote">"The admin dashboard lets our bank tellers call the next token in one click and see hourly rush patterns clearly. Zero confusion at the counters."</p>
+            <div class="testimonial-author">
+              <div class="avatar-circle">AP</div>
+              <div>
+                <div style="font-weight:700; font-size:0.92rem;">Anil Kulkarni</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Branch Ops, MetroTrust Bank</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:0.85rem;">
+            <img src="assets/images/logo.svg" alt="QueueLess Logo">
+            <span>Queue<span class="gradient-text">Less</span></span>
+          </a>
+          <p style="font-size:0.9rem; color:var(--text-secondary); max-width:300px;">
+            Smart virtual queue management platform built for clinics, salons, banks, civic centres, and hospitality.
+          </p>
+          <div class="social-links">
+            <a href="#features" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#categories" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#how-it-works" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Customer</h3>
+          <ul class="footer-links">
+            <li><a href="customer.html">Book a Digital Token</a></li>
+            <li><a href="tracking.html">Live Queue Tracking</a></li>
+            <li><a href="#categories">Browse Categories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Administration</h3>
+          <ul class="footer-links">
+            <li><a href="admin-login.html">Admin Sign In</a></li>
+            <li><a href="admin-dashboard.html">Analytics Dashboard</a></li>
+            <li><a href="queue-management.html">Queue Control</a></li>
+            <li><a href="business-management.html">Business Settings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links">
+            <li><i class="fa-regular fa-envelope"></i> support@queueless.demo</li>
+            <li><i class="fa-solid fa-phone"></i> +91 800-555-0199</li>
+            <li><i class="fa-solid fa-location-dot"></i> Tech Park, Bengaluru</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 QueueLess. All rights reserved.</span>
+        <span>Frontend Demo (LocalStorage Persistence)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Management – QueueLess Admin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="businessManagementPage" class="admin-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo" style="font-size:1.15rem;">
+          <img src="assets/images/logo.svg" alt="QueueLess Logo" style="width:32px; height:32px;">
+          <span>Queue<span class="gradient-text">Less</span></span>
+        </a>
+        <span class="badge badge-neutral">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div class="sidebar-section-label">Operations</div>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Overview Dashboard</span>
+        </a>
+        <a href="queue-management.html" class="sidebar-link">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Queue Management</span>
+        </a>
+        <a href="business-management.html" class="sidebar-link active">
+          <i class="fa-solid fa-building"></i>
+          <span>Business & Services</span>
+        </a>
+
+        <div class="sidebar-section-label">Customer Views</div>
+        <a href="customer.html" class="sidebar-link">
+          <i class="fa-solid fa-ticket"></i>
+          <span>Customer Portal</span>
+        </a>
+        <a href="tracking.html" class="sidebar-link">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>Live Queue Display</span>
+        </a>
+
+        <div class="sidebar-section-label">Demo Controls</div>
+        <button type="button" id="resetDemoDataBtn" class="sidebar-link">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Load Sample Demo Data</span>
+        </button>
+        <button type="button" id="clearDemoDataBtn" class="sidebar-link" style="color:var(--danger);">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Clear All Demo Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" data-theme-toggle>
+          <i class="fa-solid fa-moon"></i>
+          <span data-theme-label>Dark Mode</span>
+        </button>
+        <button type="button" class="sidebar-link" data-admin-logout style="color:var(--danger);">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon sidebar-toggle-btn" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 style="font-size:1.25rem;">Business & Service Management</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="openAddBusinessBtn" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-plus"></i> Add New Business
+          </button>
+
+          <div class="notif-wrapper">
+            <button type="button" class="btn btn-ghost btn-icon" data-notif-toggle aria-label="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="notif-badge hidden" data-notif-count>0</span>
+            </button>
+            <div class="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <span>Activity Alerts</span>
+                <button type="button" class="btn btn-sm btn-ghost" data-notif-clear>Clear</button>
+              </div>
+              <div class="notif-list" data-notif-list></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div id="businessListGrid" class="business-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Business Modal -->
+  <div id="businessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="bizModalTitle">Add New Business</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="businessModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="businessForm">
+        <input type="hidden" id="bizEditId">
+        <div class="form-group">
+          <label for="bizName" class="form-label">Business Name <span class="required">*</span></label>
+          <input type="text" id="bizName" class="form-control" placeholder="e.g. Horizon Dental Clinic" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bizCategory" class="form-label">Category</label>
+            <select id="bizCategory" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="bizPhone" class="form-label">Contact Phone</label>
+            <input type="tel" id="bizPhone" class="form-control" placeholder="9876543210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bizAddress" class="form-label">Address / Location</label>
+          <input type="text" id="bizAddress" class="form-control" placeholder="Street, Area, City">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bizOpenTime" class="form-label">Opening Time</label>
+            <input type="time" id="bizOpenTime" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="bizCloseTime" class="form-label">Closing Time</label>
+            <input type="time" id="bizCloseTime" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bizMaxCapacity" class="form-label">Max Queue Capacity <span class="required">*</span></label>
+            <input type="number" id="bizMaxCapacity" class="form-control" min="1" max="1000" value="50" required>
+          </div>
+          <div class="form-group" style="justify-content:center;">
+            <label class="form-label">Business Status</label>
+            <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer; font-size:0.9rem;">
+              <input type="checkbox" id="bizActive" checked style="width:18px; height:18px;">
+              <span>Accepting virtual queue bookings</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bizDescription" class="form-label">Description</label>
+          <textarea id="bizDescription" class="form-control" rows="2" placeholder="Brief summary of services offered"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="businessModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Business</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Service Modal -->
+  <div id="serviceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="srvModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="srvModalTitle">Add Service</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="serviceModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="serviceForm">
+        <input type="hidden" id="srvBusinessId">
+        <input type="hidden" id="srvEditId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="srvName" class="form-label">Service Name <span class="required">*</span></label>
+            <input type="text" id="srvName" class="form-control" placeholder="e.g. General Consultation" required>
+          </div>
+          <div class="form-group">
+            <label for="srvPrefix" class="form-label">Token Prefix <span class="required">*</span></label>
+            <input type="text" id="srvPrefix" class="form-control mono" maxlength="3" placeholder="e.g. A" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="srvDuration" class="form-label">Est. Duration (minutes) <span class="required">*</span></label>
+            <input type="number" id="srvDuration" class="form-control" min="1" max="240" value="10" required>
+          </div>
+          <div class="form-group">
+            <label for="srvCapacity" class="form-label">Max Queue Capacity <span class="required">*</span></label>
+            <input type="number" id="srvCapacity" class="form-control" min="1" max="500" value="30" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="srvDescription" class="form-label">Service Description</label>
+          <input type="text" id="srvDescription" class="form-control" placeholder="Short description for customers">
+        </div>
+
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer; font-size:0.9rem;">
+            <input type="checkbox" id="srvActive" checked style="width:18px; height:18px;">
+            <span>Service is active and available for booking</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="serviceModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

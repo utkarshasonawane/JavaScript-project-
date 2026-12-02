@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue Management – QueueLess Admin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="queueManagementPage" class="admin-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo" style="font-size:1.15rem;">
+          <img src="assets/images/logo.svg" alt="QueueLess Logo" style="width:32px; height:32px;">
+          <span>Queue<span class="gradient-text">Less</span></span>
+        </a>
+        <span class="badge badge-neutral">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div class="sidebar-section-label">Operations</div>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Overview Dashboard</span>
+        </a>
+        <a href="queue-management.html" class="sidebar-link active">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Queue Management</span>
+        </a>
+        <a href="business-management.html" class="sidebar-link">
+          <i class="fa-solid fa-building"></i>
+          <span>Business & Services</span>
+        </a>
+
+        <div class="sidebar-section-label">Customer Views</div>
+        <a href="customer.html" class="sidebar-link">
+          <i class="fa-solid fa-ticket"></i>
+          <span>Customer Portal</span>
+        </a>
+        <a href="tracking.html" class="sidebar-link">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>Live Queue Display</span>
+        </a>
+
+        <div class="sidebar-section-label">Demo Controls</div>
+        <button type="button" id="resetDemoDataBtn" class="sidebar-link">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Load Sample Demo Data</span>
+        </button>
+        <button type="button" id="clearDemoDataBtn" class="sidebar-link" style="color:var(--danger);">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Clear All Demo Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" data-theme-toggle>
+          <i class="fa-solid fa-moon"></i>
+          <span data-theme-label>Dark Mode</span>
+        </button>
+        <button type="button" class="sidebar-link" data-admin-logout style="color:var(--danger);">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon sidebar-toggle-btn" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 style="font-size:1.25rem;">Queue Management</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="openWalkinModalBtn" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-user-plus"></i> Issue Walk-In Token
+          </button>
+
+          <div class="notif-wrapper">
+            <button type="button" class="btn btn-ghost btn-icon" data-notif-toggle aria-label="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="notif-badge hidden" data-notif-count>0</span>
+            </button>
+            <div class="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <span>Activity Alerts</span>
+                <button type="button" class="btn btn-sm btn-ghost" data-notif-clear>Clear</button>
+              </div>
+              <div class="notif-list" data-notif-list></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- Call Next Control Banner -->
+        <section class="queue-control-banner">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.88;">Counter Control</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:1.5rem; margin-top:0.35rem;">
+              <div>
+                <span style="font-size:0.85rem; opacity:0.85;">Now Serving:</span>
+                <strong id="qmNowServingDisplay" class="mono" style="font-size:1.6rem; margin-left:0.35rem;">—</strong>
+              </div>
+              <div>
+                <span style="font-size:0.85rem; opacity:0.85;">Next in Line:</span>
+                <strong id="qmNextUpDisplay" style="font-size:1.05rem; margin-left:0.35rem;">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <span id="qmWaitingBadgeCount" class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">0 waiting</span>
+            <button type="button" id="qmCallNextBtn" class="btn btn-lg" style="background:#ffffff; color:#1d4ed8; font-weight:700;">
+              <i class="fa-solid fa-bullhorn"></i> Call Next Token
+            </button>
+          </div>
+        </section>
+
+        <!-- Search & Filter Toolbar -->
+        <section class="card">
+          <div class="filter-toolbar">
+            <div class="filter-group">
+              <div class="input-with-icon" style="flex:1; min-width:220px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="qmSearchInput" class="form-control" placeholder="Search customer, mobile, or token (e.g. A-021)">
+              </div>
+
+              <select id="qmBusinessFilter" class="form-control" style="width:auto; min-width:180px;" aria-label="Filter by Business"></select>
+              <select id="qmServiceFilter" class="form-control" style="width:auto; min-width:170px;" aria-label="Filter by Service"></select>
+              <select id="qmStatusFilter" class="form-control" style="width:auto; min-width:155px;" aria-label="Filter by Status">
+                <option value="all">All Statuses</option>
+                <option value="Now Serving">Now Serving</option>
+                <option value="Almost Your Turn">Almost Your Turn</option>
+                <option value="Waiting">Waiting</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Token Number</th>
+                  <th>Customer Name</th>
+                  <th>Mobile Number</th>
+                  <th>Service</th>
+                  <th>Booking Time</th>
+                  <th>Status</th>
+                  <th>Action Buttons</th>
+                </tr>
+              </thead>
+              <tbody id="qmTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Walk-in Token Modal -->
+  <div id="walkinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="walkinModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="walkinModalTitle">Issue Walk-In Token</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="walkinModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="walkinTokenForm">
+        <div class="form-group">
+          <label for="walkinName" class="form-label">Customer Name <span class="required">*</span></label>
+          <input type="text" id="walkinName" class="form-control" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label for="walkinPhone" class="form-label">Mobile Number <span class="required">*</span></label>
+          <input type="tel" id="walkinPhone" class="form-control" placeholder="10-digit mobile number" required>
+        </div>
+        <div class="form-group">
+          <label for="walkinBusiness" class="form-label">Business</label>
+          <select id="walkinBusiness" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label for="walkinService" class="form-label">Service</label>
+          <select id="walkinService" class="form-control" required></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="walkinModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-ticket"></i> Generate Token
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
